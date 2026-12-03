@@ -23,4 +23,4 @@ Score = 0.7 × Dice (defective pairs) + 0.3 × empty accuracy (clean pairs).
 - Type B is rare in training data (about 300 images) and has the lowest Dice.
 - Defect types are anonymised, so the severity weights are example values. Change them in `steelsense/config.py`.
 
-Built by **Preeti Maurya** · Source code on GitHub · REST API docs at [`/docs`](/docs)
+Built by **Preeti Maurya** · [Source code on GitHub](https://github.com/23f2003521/steelsense-ai) · REST API docs at [`/docs`](/docs)

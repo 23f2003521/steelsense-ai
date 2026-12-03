@@ -1,47 +1,64 @@
 # Deploy guide
 
-The ONNX models (~128 MB) are not stored in git. They are published as **GitHub Release assets**, and the
-app downloads them on first start using `STEELSENSE_MODEL_URL`.
+The two ONNX models (~123 MB) are not stored in git (`.gitignore` excludes `models/*.onnx`).
+Each deploy target below either bakes them into the image or downloads them from
+`STEELSENSE_MODEL_URL` at startup.
 
-## 1. Push the code to GitHub
+`app.py` exposes a FastAPI instance with the Gradio UI mounted at `/`, so any ASGI host can serve it.
 
-```bash
-# create an empty repo named steelsense-ai on github.com first (no README)
-cd steelsense-ai
-git remote add origin https://github.com/23f2003521/steelsense-ai.git
-git branch -M main
-git push -u origin main
-```
+## Modal (current live deployment, free tier)
 
-## 2. Publish the models as a release
-
-On GitHub: **Releases → Draft a new release → tag `v1.0.0`**. Attach `unet_b3.onnx` and `unet_b4.onnx`,
-then publish. The model URL is:
-
-```
-https://github.com/23f2003521/steelsense-ai/releases/download/v1.0.0
-```
-
-(With the GitHub CLI: `gh release create v1.0.0 models/unet_b3.onnx models/unet_b4.onnx -t "Models v1.0.0"`)
-
-## 3. Deploy on Hugging Face Spaces (free)
-
-1. https://huggingface.co/new-space, name it `steelsense-ai`, choose **Docker → Blank**, hardware **CPU basic (free)**.
-2. In the Space: **Settings → Variables and secrets**:
-   - Variable `STEELSENSE_MODEL_URL` = the release URL from step 2
-   - (optional) Secret `GROQ_API_KEY` or `GEMINI_API_KEY` for AI-written QC reports
-3. Push the same code to the Space:
+Serverless, scales to zero, no card required. Keeps the full B3+B4 ensemble with 4-view TTA at 2 GB RAM.
 
 ```bash
-git remote add space https://huggingface.co/spaces/23f2003521/steelsense-ai
-git push space main
-# username = HF username, password = an HF access token with "write" permission
+pip install modal
+modal setup                     # one-time browser auth
+modal deploy modal_app.py
 ```
 
-The build takes about 3-5 minutes. The app is then live at
-`https://huggingface.co/spaces/23f2003521/steelsense-ai`, with the API docs at `.../docs` on the
-`*.hf.space` URL.
+Live: https://f2003521--steelsense-ai-web.us-east.modal.run
 
-## 4. Finish the README
+`modal_app.py` is a thin wrapper - it does not modify the app. It handles:
 
-All placeholders are filled in: GitHub `23f2003521`, HF Space `23f2003521/steelsense-ai`.
+* `copy=True` on `models/` so the 123 MB of weights are baked into the image instead of
+  re-downloaded on every cold start.
+* `STEELSENSE_DATA_DIR=/tmp/data` - the container filesystem is read-only outside `/tmp`, and
+  `steelsense/storage.py` opens a SQLite db under this path. Inspection history is therefore
+  **ephemeral** and resets when the container scales down.
+* `@modal.concurrent(max_inputs=20)` - Gradio's frontend issues several requests at once
+  (config, SSE queue, predict). Without it they serialise and the UI appears to hang.
+* `apt_install("libglib2.0-0")` - `opencv-python-headless` still needs it on slim images.
+
+On Windows, run `modal deploy` with `PYTHONUTF8=1`; the CLI's progress output otherwise
+crashes on the cp1252 console encoding.
+
+## Google Cloud Run
+
+`scripts/deploy_cloudrun.sh` is ready to use. It needs an **open billing account** - the always-free
+tier still requires one attached, and a project-level `billingEnabled: true` is not sufficient if the
+billing account itself reports `open: false` (Artifact Registry will fail with `BILLING_DISABLED`).
+
+```bash
+gcloud auth login
+gcloud config set project <PROJECT_ID>
+bash scripts/deploy_cloudrun.sh
+```
+
+The Dockerfile `CMD` honours `$PORT` (which Cloud Run sets to 8080) and falls back to 7860 locally.
+
+## Hugging Face Spaces
+
+**No longer possible on the free tier.** Creating a Space with `sdk: docker` or `sdk: gradio`
+returns HTTP 402: *"hosting Gradio and Docker Spaces on free cpu-basic requires a PRO
+subscription."* Only `sdk: static` is free, which cannot run uvicorn. With a PRO subscription the
+Dockerfile works unmodified - it already runs as user 1000 and exposes 7860.
+
+## Any Docker host
+
+```bash
+docker build -t steelsense-ai .
+docker run -p 7860:7860 -v "$PWD/models:/app/models" steelsense-ai
+```
+
+Optional for AI-written QC reports (falls back to a deterministic template without them):
+`GROQ_API_KEY` or `GEMINI_API_KEY`.

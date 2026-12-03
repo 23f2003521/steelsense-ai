@@ -15,7 +15,8 @@ pinned: false
 ![ONNX Runtime](https://img.shields.io/badge/inference-ONNX%20Runtime-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Live demo:** https://huggingface.co/spaces/23f2003521/steelsense-ai
+**Live demo:** https://f2003521--steelsense-ai-web.us-east.modal.run
+(serverless - the first request after an idle period takes ~10 s to load the models, then ~0.8 s per inspection)
 
 SteelSense AI is an end-to-end visual inspection system for steel sheets. It finds surface defects, marks
 **exactly which pixels** they cover (4 defect types), and turns that into a production decision:
@@ -102,9 +103,9 @@ git clone https://github.com/23f2003521/steelsense-ai.git
 cd steelsense-ai
 pip install -r requirements.txt
 
-# put unet_b3.onnx and unet_b4.onnx in models/  (download from the GitHub Release)
-# or let the app download them:
-export STEELSENSE_MODEL_URL=https://github.com/23f2003521/steelsense-ai/releases/download/v1.0.0
+# The two ONNX files (~123 MB) are not in git. Put unet_b3.onnx and
+# unet_b4.onnx in models/, or point the app at any host serving them:
+# export STEELSENSE_MODEL_URL=https://<host>/path   (expects <url>/unet_b3.onnx etc.)
 
 uvicorn app:app --port 7860
 # UI:  http://localhost:7860
