@@ -14,4 +14,4 @@ USER user
 ENV PYTHONUNBUFFERED=1 \
     GRADIO_ANALYTICS_ENABLED=False
 EXPOSE 7860
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD exec uvicorn app:app --host 0.0.0.0 --port ${PORT:-7860}

@@ -1,0 +1,17 @@
+# gcloud honours this instead of .gitignore.
+# NOTE: models/*.onnx are deliberately NOT ignored - they are baked into the
+# image so Cloud Run cold starts don't re-download 123 MB every time.
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+data/
+.gradio/
+*.pth
+notebooks/
+docs/screenshots/
+tests/
