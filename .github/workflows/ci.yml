@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Download models (if a release exists)
+        env:
+          STEELSENSE_MODEL_URL: https://github.com/${{ github.repository }}/releases/download/v1.0.0
+        run: |
+          mkdir -p models
+          for f in unet_b3.onnx unet_b4.onnx; do
+            curl -fsSL -o models/$f "$STEELSENSE_MODEL_URL/$f" || echo "model $f not published yet, model tests will be skipped"
+          done
+          find models -size 0 -delete
+      - name: Test
+        run: pytest -q
