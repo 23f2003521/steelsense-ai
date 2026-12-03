@@ -15,7 +15,7 @@ pinned: false
 ![ONNX Runtime](https://img.shields.io/badge/inference-ONNX%20Runtime-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Live demo:** https://huggingface.co/spaces/YOUR_HF_USERNAME/steelsense-ai
+**Live demo:** https://huggingface.co/spaces/23f2003521/steelsense-ai
 
 SteelSense AI is an end-to-end visual inspection system for steel sheets. It finds surface defects, marks
 **exactly which pixels** they cover (4 defect types), and turns that into a production decision:
@@ -174,4 +174,4 @@ steelsense-ai/
 
 ## Author
 
-**Saurabh Yadav**, B.Tech CSE · [LinkedIn](https://www.linkedin.com/in/YOUR_LINKEDIN) · [GitHub](https://github.com/23f2003521)
+**Preeti Maurya**, B.Tech CSE · [LinkedIn](https://www.linkedin.com/in/preeti-maurya-186366295) · [GitHub](https://github.com/23f2003521)

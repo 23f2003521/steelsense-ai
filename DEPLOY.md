@@ -33,15 +33,15 @@ https://github.com/23f2003521/steelsense-ai/releases/download/v1.0.0
 3. Push the same code to the Space:
 
 ```bash
-git remote add space https://huggingface.co/spaces/YOUR_HF_USERNAME/steelsense-ai
+git remote add space https://huggingface.co/spaces/23f2003521/steelsense-ai
 git push space main
 # username = HF username, password = an HF access token with "write" permission
 ```
 
 The build takes about 3-5 minutes. The app is then live at
-`https://huggingface.co/spaces/YOUR_HF_USERNAME/steelsense-ai`, with the API docs at `.../docs` on the
+`https://huggingface.co/spaces/23f2003521/steelsense-ai`, with the API docs at `.../docs` on the
 `*.hf.space` URL.
 
 ## 4. Finish the README
 
-Replace `YOUR_HF_USERNAME` and `YOUR_LINKEDIN` in `README.md`, then commit and push to both remotes.
+All placeholders are filled in: GitHub `23f2003521`, HF Space `23f2003521/steelsense-ai`.
