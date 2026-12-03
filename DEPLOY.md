@@ -8,7 +8,7 @@ app downloads them on first start using `STEELSENSE_MODEL_URL`.
 ```bash
 # create an empty repo named steelsense-ai on github.com first (no README)
 cd steelsense-ai
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/steelsense-ai.git
+git remote add origin https://github.com/23f2003521/steelsense-ai.git
 git branch -M main
 git push -u origin main
 ```
@@ -19,7 +19,7 @@ On GitHub: **Releases → Draft a new release → tag `v1.0.0`**. Attach `unet_b
 then publish. The model URL is:
 
 ```
-https://github.com/YOUR_GITHUB_USERNAME/steelsense-ai/releases/download/v1.0.0
+https://github.com/23f2003521/steelsense-ai/releases/download/v1.0.0
 ```
 
 (With the GitHub CLI: `gh release create v1.0.0 models/unet_b3.onnx models/unet_b4.onnx -t "Models v1.0.0"`)
@@ -44,4 +44,4 @@ The build takes about 3-5 minutes. The app is then live at
 
 ## 4. Finish the README
 
-Replace `YOUR_GITHUB_USERNAME`, `YOUR_HF_USERNAME` and `YOUR_LINKEDIN` in `README.md`, then commit and push to both remotes.
+Replace `YOUR_HF_USERNAME` and `YOUR_LINKEDIN` in `README.md`, then commit and push to both remotes.

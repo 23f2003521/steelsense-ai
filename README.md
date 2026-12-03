@@ -10,7 +10,7 @@ pinned: false
 
 # 🔬 SteelSense AI: Pixel-Level Steel Surface Defect Inspection
 
-[![CI](https://github.com/YOUR_GITHUB_USERNAME/steelsense-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/steelsense-ai/actions)
+[![CI](https://github.com/23f2003521/steelsense-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/23f2003521/steelsense-ai/actions)
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![ONNX Runtime](https://img.shields.io/badge/inference-ONNX%20Runtime-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -98,13 +98,13 @@ mixed precision, early stopping, experiment tracking with Weights & Biases.
 ## Run locally
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/steelsense-ai.git
+git clone https://github.com/23f2003521/steelsense-ai.git
 cd steelsense-ai
 pip install -r requirements.txt
 
 # put unet_b3.onnx and unet_b4.onnx in models/  (download from the GitHub Release)
 # or let the app download them:
-export STEELSENSE_MODEL_URL=https://github.com/YOUR_GITHUB_USERNAME/steelsense-ai/releases/download/v1.0.0
+export STEELSENSE_MODEL_URL=https://github.com/23f2003521/steelsense-ai/releases/download/v1.0.0
 
 uvicorn app:app --port 7860
 # UI:  http://localhost:7860
@@ -174,4 +174,4 @@ steelsense-ai/
 
 ## Author
 
-**Saurabh Yadav**, B.Tech CSE · [LinkedIn](https://www.linkedin.com/in/YOUR_LINKEDIN) · [GitHub](https://github.com/YOUR_GITHUB_USERNAME)
+**Saurabh Yadav**, B.Tech CSE · [LinkedIn](https://www.linkedin.com/in/YOUR_LINKEDIN) · [GitHub](https://github.com/23f2003521)
