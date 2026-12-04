@@ -42,7 +42,12 @@ app = modal.App("steelsense-ai", image=image)
     cpu=2.0,
     memory=2048,          # both U-Nets load eagerly in DefectInspector.__init__
     timeout=600,
-    scaledown_window=300,  # stay warm 5 min so a demo doesn't cold-start twice
+    # Run close to the users. From India, us-east costs ~1.2 s per round trip,
+    # and Gradio makes several per interaction - that dominated total latency
+    # far more than the ~0.8 s of actual inference.
+    region="in",
+    routing_region="ap-south",  # default is us-east, which was the bigger latency source
+    scaledown_window=900,  # stay warm 15 min so repeat visits skip the cold start
     max_containers=2,
 )
 # Gradio's frontend issues several requests at once (config, SSE queue,

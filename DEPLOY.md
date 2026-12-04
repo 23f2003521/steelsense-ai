@@ -16,7 +16,7 @@ modal setup                     # one-time browser auth
 modal deploy modal_app.py
 ```
 
-Live: https://f2003521--steelsense-ai-web.us-east.modal.run
+Live: https://f2003521--steelsense-ai-web.ap-south.modal.run
 
 `modal_app.py` is a thin wrapper - it does not modify the app. It handles:
 
@@ -28,6 +28,12 @@ Live: https://f2003521--steelsense-ai-web.us-east.modal.run
 * `@modal.concurrent(max_inputs=20)` - Gradio's frontend issues several requests at once
   (config, SSE queue, predict). Without it they serialise and the UI appears to hang.
 * `apt_install("libglib2.0-0")` - `opencv-python-headless` still needs it on slim images.
+* `region="in"` and `routing_region="ap-south"` - the default routing edge is `us-east`,
+  which cost ~1.2 s per round trip from India. Gradio makes several round trips per
+  interaction, so this dominated latency far more than the ~0.8 s of actual inference.
+  Moving both the compute and the routing edge cut a warm request from 1.27 s to 0.12 s.
+  Note `routing_region` only accepts `us-west`, `us-east`, `eu-west`, `ap-south`, and
+  changing it requires `modal app stop` before redeploying.
 
 On Windows, run `modal deploy` with `PYTHONUTF8=1`; the CLI's progress output otherwise
 crashes on the cp1252 console encoding.

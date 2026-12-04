@@ -15,7 +15,7 @@ pinned: false
 ![ONNX Runtime](https://img.shields.io/badge/inference-ONNX%20Runtime-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Live demo:** https://f2003521--steelsense-ai-web.us-east.modal.run
+**Live demo:** https://f2003521--steelsense-ai-web.ap-south.modal.run
 (serverless - the first request after an idle period takes ~10 s to load the models, then ~0.8 s per inspection)
 
 SteelSense AI is an end-to-end visual inspection system for steel sheets. It finds surface defects, marks
