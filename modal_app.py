@@ -49,6 +49,9 @@ app = modal.App("steelsense-ai", image=image)
     routing_region="ap-south",  # default is us-east, which was the bigger latency source
     scaledown_window=900,  # stay warm 15 min so repeat visits skip the cold start
     max_containers=2,
+    # Snapshot the container after the models are loaded so a cold start
+    # restores memory instead of rebuilding both ONNX sessions.
+    enable_memory_snapshot=True,
 )
 # Gradio's frontend issues several requests at once (config, SSE queue,
 # predict). Without this they serialise and the UI appears to hang.
